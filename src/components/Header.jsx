@@ -9,7 +9,7 @@ export default function Header({ isDark, onToggleTheme }) {
     <header className="flex items-center justify-between gap-4">
       <div className="flex items-center gap-3">
         <a
-          href="https://github.com/diegoperea20"
+          href="https://github.com/diegoperea20/GitHub-repository-size"
           target="_blank"
           rel="noreferrer"
           aria-label={t('header.githubProfile')}
