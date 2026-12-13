@@ -1,0 +1,166 @@
+{
+  "meta": {
+    "title": "Repo Size · Tamaño de repositorios de GitHub",
+    "description": "Consulta el tamaño de cualquier repositorio público de GitHub en KB, MB y GB."
+  },
+  "app": {
+    "skipToContent": "Saltar al contenido",
+    "badge": "Datos en vivo · API pública",
+    "title": "¿Cuánto pesa un repositorio de GitHub?",
+    "subtitle": "Pega un repositorio público y obtén al instante el tamaño que reporta GitHub, convertido a MB y GB.",
+    "footer": "Datos en vivo de api.github.com · El tamaño es una estimación reportada por GitHub.",
+    "creditPrefix": "Creado por"
+  },
+  "header": {
+    "brand": "Repo Size",
+    "tagline": "GitHub · tamaño de repositorios",
+    "githubProfile": "Ver el perfil de Diego Perea en GitHub",
+    "themeToLight": "Cambiar al tema claro",
+    "themeToDark": "Cambiar al tema oscuro"
+  },
+  "search": {
+    "label": "Repositorio de GitHub",
+    "placeholder": "owner/repo o https://github.com/owner/repo",
+    "submit": "Ver tamaño",
+    "loading": "Consultando…",
+    "clear": "Limpiar búsqueda",
+    "examples": "Prueba con:"
+  },
+  "empty": {
+    "title": "¿Cuánto pesa ese repositorio?",
+    "description": "Busca cualquier repositorio público y verás el tamaño reportado por GitHub junto a su conversión en MB y GB.",
+    "step": "Paso {number}",
+    "steps": {
+      "paste": {
+        "title": "Pega el repositorio",
+        "description": "Acepta owner/repo o la URL completa de GitHub."
+      },
+      "api": {
+        "title": "Consultamos la API",
+        "description": "Leemos el campo size que GitHub reporta en KB."
+      },
+      "convert": {
+        "title": "Obtén el tamaño",
+        "description": "Lo convertimos a MB o GB al instante."
+      }
+    }
+  },
+  "result": {
+    "sizeHeading": "Tamaño del repositorio",
+    "reported": "GitHub reporta",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "copySummary": "{name} — {size} ({reported} reportados por GitHub)",
+    "breakdownHeading": "Desglose del tamaño",
+    "breakdown": {
+      "reported": "Reportado por GitHub",
+      "reportedHint": "campo size",
+      "megabytes": "Megabytes",
+      "megabytesHint": "KB ÷ 1024",
+      "gigabytes": "Gigabytes",
+      "gigabytesHint": "KB ÷ 1024²",
+      "bytes": "Bytes",
+      "bytesHint": "1 KB = 1024 B",
+      "scaleAria": "Tamaño aproximado: {size} frente a una escala de 1 GB",
+      "scaleNote": "Escala logarítmica de referencia hasta 1 GB."
+    },
+    "dataHeading": "Datos del repositorio",
+    "stars": "Estrellas",
+    "forks": "Forks",
+    "language": "Lenguaje",
+    "branch": "Rama",
+    "notDetected": "No detectado",
+    "noDescription": "Sin descripción",
+    "archived": "Archivado",
+    "lastPush": "Último push: {date}",
+    "note": "El campo size de GitHub es una estimación en KB del contenido del repositorio; no incluye releases ni archivos almacenados en Git LFS."
+  },
+  "recent": {
+    "heading": "Búsquedas recientes",
+    "empty": "Aún no has consultado ningún repositorio. Tus últimas búsquedas aparecerán aquí.",
+    "clear": "Limpiar"
+  },
+  "settings": {
+    "heading": "Ajustes · token de GitHub",
+    "active": "Activo",
+    "inactive": "Sin token",
+    "description": "La API pública permite 60 peticiones por hora e IP. Un token personal (sin scopes) eleva el límite a 5.000. Se guarda solo en este navegador y únicamente se envía a",
+    "tokenLabel": "Token personal de GitHub",
+    "placeholder": "ghp_… (opcional)",
+    "show": "Mostrar token",
+    "hide": "Ocultar token",
+    "save": "Guardar",
+    "saved": "Guardado",
+    "remove": "Quitar",
+    "create": "Crear un token sin scopes en GitHub"
+  },
+  "rateLimit": {
+    "noData": "API: sin datos de límite",
+    "remaining": "API: {remaining}/{limit} restantes",
+    "remainingNoLimit": "API: {remaining} restantes",
+    "withToken": "con token",
+    "reset": "Se reinicia el {date}"
+  },
+  "common": {
+    "retry": "Reintentar"
+  },
+  "errors": {
+    "invalid": {
+      "empty": "Escribe el repositorio que quieres analizar (por ejemplo, vitejs/vite).",
+      "format": "El formato debe ser \"propietario/repositorio\" o una URL de GitHub.",
+      "owner": "\"{value}\" no es un propietario válido de GitHub.",
+      "repo": "\"{value}\" no es un nombre de repositorio válido."
+    },
+    "not-found": {
+      "title": "Repositorio no encontrado",
+      "message": "No encontramos ese repositorio. Revisa el propietario y el nombre; también puede ser privado.",
+      "hint": "Comprueba que el propietario y el nombre estén bien escritos. Los repositorios privados no son accesibles sin permisos."
+    },
+    "rate-limit": {
+      "title": "Límite de la API alcanzado",
+      "message": "Has agotado el límite de peticiones de la API de GitHub para esta hora.",
+      "hint": "La API pública permite 60 peticiones por hora e IP. Añade un token personal en Ajustes para subir a 5.000 por hora.",
+      "reset": "El límite se reinicia el {date}.",
+      "createToken": "Crear un token en GitHub"
+    },
+    "unauthorized": {
+      "title": "Token no válido",
+      "message": "GitHub rechazó el token configurado. Verifícalo en Ajustes o bórralo para usar la API pública.",
+      "hint": "Revisa el token en Ajustes o bórralo para volver a la API pública."
+    },
+    "forbidden": {
+      "title": "Petición denegada",
+      "message": "GitHub denegó la petición. Si configuraste un token, comprueba que sea válido y no esté caducado.",
+      "messageWithDetail": "GitHub denegó la petición: {detail}",
+      "hint": "GitHub rechazó la solicitud. Verifica el token o inténtalo de nuevo más tarde."
+    },
+    "blocked": {
+      "title": "Repositorio bloqueado",
+      "message": "GitHub bloqueó este repositorio por motivos legales (DMCA), por lo que no se puede consultar.",
+      "hint": "GitHub no permite consultar repositorios bloqueados por DMCA."
+    },
+    "network": {
+      "title": "Sin conexión con GitHub",
+      "message": "No se pudo conectar con GitHub. Revisa tu conexión a internet o si un bloqueador está impidiendo la petición.",
+      "hint": "Comprueba tu conexión a internet y que no haya un bloqueador o extensión interfiriendo."
+    },
+    "timeout": {
+      "title": "La petición tardó demasiado",
+      "message": "GitHub tardó demasiado en responder (más de 10 segundos). Comprueba tu conexión e inténtalo de nuevo.",
+      "hint": "GitHub no respondió en 10 segundos. Vuelve a intentarlo."
+    },
+    "server": {
+      "title": "Error temporal de GitHub",
+      "message": "GitHub está teniendo problemas temporales. Inténtalo de nuevo en unos minutos.",
+      "hint": "El servicio de GitHub está teniendo problemas. Inténtalo de nuevo en unos minutos."
+    },
+    "unknown": {
+      "title": "Algo salió mal",
+      "message": "Ocurrió un error inesperado al consultar el repositorio.",
+      "messageWithDetail": "GitHub devolvió un error inesperado: {detail}",
+      "hint": "Vuelve a intentarlo. Si el problema continúa, puede ser un fallo temporal de la API."
+    },
+    "responseFormat": "La respuesta de GitHub no tiene el formato esperado. Vuelve a intentarlo.",
+    "httpStatus": "GitHub respondió con un error inesperado (HTTP {status})."
+  }
+}
