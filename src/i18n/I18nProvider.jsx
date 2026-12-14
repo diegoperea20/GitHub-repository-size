@@ -1,9 +1,18 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { detectLocale, getMessages, translate } from '../lib/i18n'
+import {
+  detectLocale,
+  getMessages,
+  persistLocaleInUrl,
+  readLocaleFromUrl,
+  SUPPORTED_LOCALES,
+  translate,
+} from '../lib/i18n'
 import { I18nContext } from './context'
 
-export default function I18nProvider({ children }) {
-  const [locale, setLocale] = useState(() => detectLocale())
+export default function I18nProvider({ children, initialLocale }) {
+  const [locale, setLocaleState] = useState(
+    () => initialLocale ?? readLocaleFromUrl() ?? detectLocale(),
+  )
 
   const messages = useMemo(() => getMessages(locale), [locale])
 
@@ -12,8 +21,24 @@ export default function I18nProvider({ children }) {
     [messages],
   )
 
+  const setLocale = useCallback((nextLocale) => {
+    const resolved = SUPPORTED_LOCALES.includes(nextLocale)
+      ? nextLocale
+      : detectLocale()
+
+    setLocaleState(resolved)
+    persistLocaleInUrl(resolved)
+  }, [])
+
   useEffect(() => {
-    const handleLanguageChange = () => setLocale(detectLocale())
+    const handleLanguageChange = () => {
+      // Un idioma explícito en la URL siempre tiene prioridad.
+      if (readLocaleFromUrl()) {
+        return
+      }
+
+      setLocaleState(detectLocale())
+    }
 
     window.addEventListener('languagechange', handleLanguageChange)
 
@@ -22,16 +47,24 @@ export default function I18nProvider({ children }) {
 
   useEffect(() => {
     document.documentElement.lang = locale
-    document.title = translate(messages, 'meta.title')
+    document.documentElement.setAttribute('data-locale', locale)
+  }, [locale])
 
-    const description = document.querySelector('meta[name="description"]')
-
-    if (description) {
-      description.setAttribute('content', translate(messages, 'meta.description'))
+  useEffect(() => {
+    // Normaliza enlaces antiguos `?lang=es|en` a las rutas canónicas.
+    try {
+      if (new URLSearchParams(window.location.search).has('lang')) {
+        persistLocaleInUrl(locale)
+      }
+    } catch {
+      /* URL no disponible */
     }
-  }, [locale, messages])
+  }, [locale])
 
-  const value = useMemo(() => ({ locale, t }), [locale, t])
+  const value = useMemo(
+    () => ({ locale, messages, setLocale, t }),
+    [locale, messages, setLocale, t],
+  )
 
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>
 }

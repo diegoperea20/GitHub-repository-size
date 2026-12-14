@@ -7,7 +7,7 @@ API. It shows the `size` field as reported by GitHub (in KB) and its MB/GB
 conversion, along with useful repository data.
 
 <p align="center">
-  <img src="README-images/home.png" alt="Home">
+  <img src="README-images/home.jpg" alt="Home">
 </p>
 
 <p align="center">
@@ -31,6 +31,12 @@ conversion, along with useful repository data.
 - Light/dark theme with persistence and `prefers-color-scheme` support.
 - API rate limit meter in the footer.
 - Mobile-first responsive design with Tailwind CSS v4.
+- Bilingual URLs: English at `/` and Spanish at `/es/`, with canonical and
+  `hreflang` alternates.
+- Static HTML prerendering at build time for both languages, plus Open Graph,
+  Twitter Cards and JSON-LD structured data (WebSite, WebApplication, Person,
+  HowTo and FAQPage).
+- `robots.txt`, `sitemap.xml`, `site.webmanifest` and generated PNG/ICO icons.
 
 ## Stack
 
@@ -51,11 +57,40 @@ The app will be available at `http://localhost:5173`.
 ### Scripts
 
 ```bash
-npm run dev      # development server
-npm run build    # production build in dist/
-npm run preview  # serve the build
-npm run lint     # oxlint
+npm run dev        # development server
+npm run build      # production build in dist/ (prerendered EN + ES)
+npm run build:client # client-only build (no prerender)
+npm run build:ssr  # SSR bundle used by the prerender step
+npm run preview    # serve the build
+npm run check:seo  # validate the generated SEO output
+npm run assets     # regenerate PNG/ICO/OG assets (Windows)
+npm run lint       # oxlint
 ```
+
+## SEO
+
+The build renders the React app to static HTML for both languages, so crawlers
+and social networks receive the full page content without executing JavaScript.
+
+- English at `/`, Spanish at `/es/`; canonical, `hreflang` (`en`, `es`,
+  `x-default`) and `og:locale` are localized per page.
+- Open Graph and Twitter Cards with localized 1200×630 images:
+  `og-image.png` (English) and `og-image-es.png` (Spanish).
+- JSON-LD: `WebSite`, `WebApplication`, `Person`, `HowTo` and `FAQPage`, always
+  generated from the active translations.
+- `robots.txt`, `sitemap.xml`, `site.webmanifest`, `browserconfig.xml`, SVG,
+  PNG and ICO icons.
+- Visible long-form content: explanation, how-to steps, size-units table, FAQ
+  and author information.
+- `scripts/prerender.mjs` injects `renderToString` output into
+  `dist/index.html` and `dist/es/index.html`.
+- `scripts/generate-assets.ps1` regenerates the PNG/ICO assets on Windows.
+- `scripts/check-seo.mjs` validates the built pages after a build.
+- `vercel.json` pins the build command/output, `/es` → `/es/`, and adds caching
+  and security headers.
+
+> Search Console verification is not included: add your own
+> `<meta name="google-site-verification">` token when you have it.
 
 ## How the size is calculated
 
@@ -83,9 +118,14 @@ The app automatically detects the language from the browser settings
 1. It uses the first supported language in the list: `es` or `en`.
 2. If the browser has neither English nor Spanish, it shows **English** by default.
 
+English is served at `/` and Spanish at `/es/`. The EN/ES selector in the header
+updates the locale in place with `history.replaceState` and keeps the URL in
+sync. The build prerenders both paths and their localized `<head>`.
+
 The texts live in `src/_locales/en.json` and `src/_locales/es.json`. Changing the
-language also updates `<html lang>`, the document title and the meta description.
-It reacts to the browser's `languagechange` event.
+language also updates `<html lang>`, the document title, the meta description,
+Open Graph/Twitter metadata and the JSON-LD block. It reacts to the browser's
+`languagechange` event when no explicit language is set in the URL.
 
 > `_locales` is used here as a translations folder for the web app. The extension
 > `chrome.i18n` API is not used, as it is not available on a web page.
@@ -108,21 +148,23 @@ src/
 ├── main.jsx
 ├── index.css                    # Tailwind + base styles
 ├── App.jsx                      # main state and composition
+├── entry-server.jsx             # renderToString entry for prerendering
 ├── _locales/
 │   ├── en.json                  # English translations
 │   └── es.json                  # Spanish translations
 ├── i18n/
 │   ├── context.js
-│   └── I18nProvider.jsx         # detection and active locale
+│   └── I18nProvider.jsx         # detection, locale state and URL sync
 ├── lib/
 │   ├── github.js                # parsing, fetch, errors and formatting
-│   └── i18n.js                  # detection, translation and interpolation
+│   ├── i18n.js                  # detection, translation and interpolation
+│   └── seo.js                   # canonical, metadata helpers and JSON-LD
 ├── hooks/
 │   ├── useTheme.js
 │   ├── useLocalStorage.js
 │   └── useI18n.js
 └── components/
-    ├── Header.jsx
+    ├── Header.jsx               # brand, EN/ES selector and theme toggle
     ├── SearchForm.jsx
     ├── RepoResult.jsx
     ├── SizeBreakdown.jsx
@@ -132,7 +174,19 @@ src/
     ├── RecentSearches.jsx
     ├── SettingsPanel.jsx
     ├── RateLimitBadge.jsx
+    ├── Seo.jsx                  # keeps <head> in sync
+    ├── SeoContent.jsx           # long-form SEO/FAQ/author content
     └── icons.jsx
+scripts/
+├── prerender.mjs                # injects SSR HTML into dist EN/ES pages
+├── generate-assets.ps1          # PNG/ICO/OG assets
+└── check-seo.mjs                # post-build SEO validation
+public/
+├── robots.txt
+├── sitemap.xml
+├── site.webmanifest
+├── browserconfig.xml
+└── *.png / favicon.ico / favicon.svg
 ```
 
 ## Security

@@ -44,6 +44,65 @@ export function detectLocale(languages) {
   return DEFAULT_LOCALE
 }
 
+/**
+ * Lee el idioma explícito de la URL. Prioriza la ruta (`/es/`) y mantiene
+ * compatibilidad con enlaces antiguos del tipo `?lang=es`.
+ */
+export function readLocaleFromUrl(search, pathname) {
+  try {
+    const path =
+      pathname ??
+      (typeof window !== 'undefined' ? window.location.pathname : '')
+    const firstSegment = path.split('/').filter(Boolean)[0]?.toLowerCase()
+
+    if (firstSegment === 'es') {
+      return 'es'
+    }
+
+    if (typeof window === 'undefined' && search === undefined) {
+      return null
+    }
+
+    const rawSearch =
+      search ??
+      (typeof window !== 'undefined' ? window.location.search : '')
+    const base = (new URLSearchParams(rawSearch).get('lang') ?? '')
+      .toLowerCase()
+      .split('-')[0]
+
+    return SUPPORTED_LOCALES.includes(base) ? base : null
+  } catch {
+    return null
+  }
+}
+
+/**
+ * Guarda el idioma elegido por el usuario en la URL sin recargar la página.
+ * Inglés vive en `/` y español en `/es/`, lo que permite canonical/hreflang
+ * estables y enlaces compartibles por idioma.
+ */
+export function persistLocaleInUrl(locale) {
+  if (typeof window === 'undefined' || !window.history?.replaceState) {
+    return
+  }
+
+  try {
+    const url = new URL(window.location.href)
+
+    if (locale === 'es') {
+      url.pathname = '/es/'
+    } else {
+      url.pathname = '/'
+    }
+
+    url.searchParams.delete('lang')
+
+    window.history.replaceState(window.history.state, '', url)
+  } catch {
+    /* la URL podría no ser válida en entornos embebidos */
+  }
+}
+
 export function getMessages(locale) {
   return MESSAGES[locale] ?? MESSAGES[DEFAULT_LOCALE]
 }

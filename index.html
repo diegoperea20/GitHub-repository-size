@@ -1,15 +1,215 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="format-detection" content="telephone=no" />
+
+    <title>GitHub Repository Size Checker · KB, MB &amp; GB | Repo Size</title>
     <meta
       name="description"
-      content="Check the size of any public GitHub repository in KB, MB and GB."
+      content="Check the size of any public GitHub repository in KB, MB and GB. Paste a repo name or URL to see its size, stars, forks, language and last push. Free, no signup."
     />
-    <meta name="theme-color" content="#0f172a" />
-    <title>Repo Size · GitHub repository size</title>
+    <meta
+      name="keywords"
+      content="github repository size, github repo size, repository size checker, check github repo size, github size in mb, github size in gb, github api repository size, repo size"
+    />
+    <meta name="author" content="Diego Ivan Perea Montealegre" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#4f46e5" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8fafc" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#020617" />
+
+    <link rel="canonical" href="https://github-repository-size.vercel.app/" />
+    <link rel="alternate" hreflang="en" href="https://github-repository-size.vercel.app/" />
+    <link rel="alternate" hreflang="es" href="https://github-repository-size.vercel.app/es/" />
+    <link rel="alternate" hreflang="x-default" href="https://github-repository-size.vercel.app/" />
+    <link rel="author" href="https://github.com/diegoperea20" />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <meta name="application-name" content="Repo Size" />
+    <meta name="apple-mobile-web-app-title" content="Repo Size" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="msapplication-TileColor" content="#4f46e5" />
+    <meta name="msapplication-TileImage" content="/icon-192.png" />
+    <meta name="msapplication-config" content="/browserconfig.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Repo Size" />
+    <meta property="og:title" content="GitHub Repository Size Checker · KB, MB &amp; GB" />
+    <meta
+      property="og:description"
+      content="Check the size of any public GitHub repository in KB, MB and GB. Paste a repo name or URL to see its size, stars, forks, language and last push. Free, no signup."
+    />
+    <meta property="og:url" content="https://github-repository-size.vercel.app/" />
+    <meta property="og:image" content="https://github-repository-size.vercel.app/og-image.png" />
+    <meta property="og:image:secure_url" content="https://github-repository-size.vercel.app/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Repo Size — GitHub repository size checker" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="es_ES" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="GitHub Repository Size Checker · KB, MB &amp; GB" />
+    <meta
+      name="twitter:description"
+      content="Check the size of any public GitHub repository in KB, MB and GB. Paste a repo name or URL to see its size, stars, forks, language and last push."
+    />
+    <meta name="twitter:image" content="https://github-repository-size.vercel.app/og-image.png" />
+    <meta name="twitter:image:alt" content="Repo Size — GitHub repository size checker" />
+
+    <link rel="preconnect" href="https://api.github.com" crossorigin />
+    <link rel="dns-prefetch" href="https://api.github.com" />
+
+    <script type="application/ld+json" id="seo-structured-data">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://github-repository-size.vercel.app/#website",
+            "url": "https://github-repository-size.vercel.app/",
+            "name": "Repo Size",
+            "alternateName": "GitHub Repository Size Checker",
+            "description": "Check the size of any public GitHub repository in KB, MB and GB.",
+            "inLanguage": ["en", "es"],
+            "publisher": { "@id": "https://github-repository-size.vercel.app/#person" }
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "https://github-repository-size.vercel.app/#webapp",
+            "name": "Repo Size",
+            "alternateName": "GitHub Repository Size Checker",
+            "url": "https://github-repository-size.vercel.app/",
+            "description": "Check the size of any public GitHub repository in KB, MB and GB.",
+            "applicationCategory": "DeveloperApplication",
+            "applicationSubCategory": "Repository size checker",
+            "operatingSystem": "Any",
+            "browserRequirements": "Requires JavaScript",
+            "isAccessibleForFree": true,
+            "inLanguage": ["en", "es"],
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "featureList": [
+              "Check the size of any public GitHub repository",
+              "Convert GitHub repository size from KB to MB and GB",
+              "View stars, forks, language, branch and last push date",
+              "Bilingual English and Spanish interface",
+              "Optional GitHub token to raise the API rate limit"
+            ],
+            "author": { "@id": "https://github-repository-size.vercel.app/#person" },
+            "creator": { "@id": "https://github-repository-size.vercel.app/#person" },
+            "publisher": { "@id": "https://github-repository-size.vercel.app/#person" },
+            "screenshot": "https://github-repository-size.vercel.app/og-image.png",
+            "sameAs": ["https://github.com/diegoperea20/GitHub-repository-size"]
+          },
+          {
+            "@type": "Person",
+            "@id": "https://github-repository-size.vercel.app/#person",
+            "name": "Diego Ivan Perea Montealegre",
+            "url": "https://github.com/diegoperea20",
+            "sameAs": ["https://github.com/diegoperea20"],
+            "jobTitle": "Software Developer"
+          },
+          {
+            "@type": "HowTo",
+            "@id": "https://github-repository-size.vercel.app/#howto",
+            "name": "How to check the size of a GitHub repository",
+            "description": "You can get the size in three quick steps, with no account and no installation:",
+            "inLanguage": "en",
+            "step": [
+              {
+                "@type": "HowToStep",
+                "position": 1,
+                "name": "Paste the repository",
+                "text": "Use owner/repo (for example, facebook/react) or paste the full GitHub URL."
+              },
+              {
+                "@type": "HowToStep",
+                "position": 2,
+                "name": "We query the GitHub API",
+                "text": "The app reads the size field that GitHub reports in kilobytes for public repositories."
+              },
+              {
+                "@type": "HowToStep",
+                "position": 3,
+                "name": "Read the size in MB and GB",
+                "text": "The KB value is converted to MB and GB and shown with a full breakdown and a reference scale."
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://github-repository-size.vercel.app/#faq",
+            "inLanguage": "en",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I check the size of a GitHub repository?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Paste owner/repo (for example, vitejs/vite) or the full GitHub URL into Repo Size. The app queries the public GitHub API and shows the size GitHub reports in KB, converted to MB and GB."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What does the GitHub repository size mean?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "GitHub reports a size field in kilobytes that estimates the repository contents stored by GitHub. Repo Size displays that value and converts it to MB and GB using 1 MB = 1,024 KB and 1 GB = 1,024 MB."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Why is the repository size different from the sum of the files?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Git stores compressed objects and the full commit history, and GitHub's size field is an estimate. The reported size can differ from the size of the files in the current branch."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does the GitHub repository size include releases or Git LFS files?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. GitHub's size field does not include releases, packages, or files stored with Git LFS."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I check a private GitHub repository?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Repo Size only works with public repositories through the public GitHub API. Private repositories require authentication and are not supported."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is Repo Size free?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Repo Size is free, requires no signup, runs in your browser, and only reads public repository data from api.github.com."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+
     <script>
       ;(function () {
         try {
@@ -29,6 +229,18 @@
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <p>
+        Repo Size needs JavaScript to query the public GitHub API. You can also
+        read the <code>size</code> field directly from
+        <a href="https://api.github.com/repos/vitejs/vite">api.github.com/repos/owner/repo</a>.
+      </p>
+      <p>
+        Repo Size necesita JavaScript para consultar la API pública de GitHub.
+        También puedes leer el campo <code>size</code> directamente en
+        <a href="https://api.github.com/repos/vitejs/vite">api.github.com/repos/owner/repo</a>.
+      </p>
+    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

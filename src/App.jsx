@@ -6,6 +6,8 @@ import RateLimitBadge from './components/RateLimitBadge'
 import RecentSearches from './components/RecentSearches'
 import RepoResult from './components/RepoResult'
 import ResultSkeleton from './components/ResultSkeleton'
+import Seo from './components/Seo'
+import SeoContent from './components/SeoContent'
 import SearchForm from './components/SearchForm'
 import SettingsPanel from './components/SettingsPanel'
 import { useI18n } from './hooks/useI18n'
@@ -131,6 +133,7 @@ function App() {
 
   return (
     <div className="relative flex min-h-dvh flex-col overflow-x-hidden">
+      <Seo />
       <a
         href="#contenido"
         className="sr-only z-50 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
@@ -199,6 +202,8 @@ function App() {
               onClearToken={() => setToken('')}
             />
           </div>
+
+          <SeoContent />
         </main>
 
         <footer className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-slate-200/70 pt-5 sm:flex-row sm:items-center dark:border-slate-800">

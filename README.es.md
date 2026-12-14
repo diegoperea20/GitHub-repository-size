@@ -9,7 +9,7 @@ GitHub usando la API oficial. Muestra el campo `size` tal como lo reporta GitHub
 
 
 <p align="center">
-  <img src="README-images/home.png" alt="Home">
+  <img src="README-images/home.jpg" alt="Home">
 </p>
 
 <p align="center">
@@ -34,6 +34,12 @@ GitHub usando la API oficial. Muestra el campo `size` tal como lo reporta GitHub
 - Tema claro/oscuro con persistencia y respeto a `prefers-color-scheme`.
 - Medidor de rate limit de la API en el footer.
 - Diseño responsive mobile-first con Tailwind CSS v4.
+- URLs bilingües: inglés en `/` y español en `/es/`, con canonical y
+  alternates `hreflang`.
+- Pre-renderizado HTML estático en el build para ambos idiomas, además de Open
+  Graph, Twitter Cards y datos estructurados JSON-LD (WebSite, WebApplication,
+  Person, HowTo y FAQPage).
+- `robots.txt`, `sitemap.xml`, `site.webmanifest` e iconos PNG/ICO generados.
 
 ## Stack
 
@@ -54,11 +60,41 @@ La app quedará disponible en `http://localhost:5173`.
 ### Scripts
 
 ```bash
-npm run dev      # servidor de desarrollo
-npm run build    # build de producción en dist/
-npm run preview  # sirve el build
-npm run lint     # oxlint
+npm run dev          # servidor de desarrollo
+npm run build        # build de producción en dist/ (EN + ES pre-renderizado)
+npm run build:client # build solo cliente (sin pre-render)
+npm run build:ssr    # bundle SSR usado por el pre-render
+npm run preview      # sirve el build
+npm run check:seo    # valida el SEO generado
+npm run assets       # regenera PNG/ICO/OG (Windows)
+npm run lint         # oxlint
 ```
+
+## SEO
+
+El build renderiza la app React a HTML estático para ambos idiomas, de modo que
+los rastreadores y las redes sociales reciben el contenido completo sin ejecutar
+JavaScript.
+
+- Inglés en `/`, español en `/es/`; canonical, `hreflang` (`en`, `es`,
+  `x-default`) y `og:locale` localizados por página.
+- Open Graph y Twitter Cards con imágenes localizadas de 1200×630:
+  `og-image.png` (inglés) y `og-image-es.png` (español).
+- JSON-LD: `WebSite`, `WebApplication`, `Person`, `HowTo` y `FAQPage`, generados
+  siempre desde las traducciones activas.
+- `robots.txt`, `sitemap.xml`, `site.webmanifest`, `browserconfig.xml`, iconos
+  SVG, PNG e ICO.
+- Contenido visible de apoyo: explicación, pasos de uso, tabla de unidades,
+  preguntas frecuentes e información del autor.
+- `scripts/prerender.mjs` inyecta el resultado de `renderToString` en
+  `dist/index.html` y `dist/es/index.html`.
+- `scripts/generate-assets.ps1` regenera los PNG/ICO en Windows.
+- `scripts/check-seo.mjs` valida las páginas generadas tras el build.
+- `vercel.json` fija el build, redirige `/es` → `/es/` y añade caché y cabeceras
+  de seguridad.
+
+> La verificación de Search Console no está incluida: añade tu propio
+> `<meta name="google-site-verification">` cuando lo tengas.
 
 ## Cómo se calcula el tamaño
 
@@ -86,9 +122,14 @@ navegador (`navigator.languages`):
 1. Usa el primer idioma soportado de la lista: `es` o `en`.
 2. Si el navegador no tiene inglés ni español, muestra **inglés** por defecto.
 
+El inglés se sirve en `/` y el español en `/es/`. El selector EN/ES de la
+cabecera cambia el idioma en el momento con `history.replaceState` y mantiene la
+URL sincronizada. El build pre-renderiza ambas rutas y su `<head>` localizado.
+
 Los textos viven en `src/_locales/en.json` y `src/_locales/es.json`. Al cambiar
-de idioma también se actualizan `<html lang>`, el título del documento y la meta
-descripción. Se reacciona al evento `languagechange` del navegador.
+de idioma también se actualizan `<html lang>`, el título del documento, la meta
+descripción, los metadatos Open Graph/Twitter y el bloque JSON-LD. Se reacciona
+al evento `languagechange` del navegador cuando la URL no fija un idioma.
 
 > `_locales` se usa aquí como carpeta de traducciones para la web. No se utiliza
 > la API `chrome.i18n` de extensiones, que no está disponible en una página web.
@@ -111,21 +152,23 @@ src/
 ├── main.jsx
 ├── index.css                    # Tailwind + estilos base
 ├── App.jsx                      # estado principal y composición
+├── entry-server.jsx             # entrada renderToString para pre-render
 ├── _locales/
 │   ├── en.json                  # traducciones inglés
 │   └── es.json                  # traducciones español
 ├── i18n/
 │   ├── context.js
-│   └── I18nProvider.jsx         # detección y locale activo
+│   └── I18nProvider.jsx         # detección, estado de idioma y URL
 ├── lib/
 │   ├── github.js                # parseo, fetch, errores y formato
-│   └── i18n.js                  # detección, traducción e interpolación
+│   ├── i18n.js                  # detección, traducción e interpolación
+│   └── seo.js                   # canonical, metadatos y JSON-LD
 ├── hooks/
 │   ├── useTheme.js
 │   ├── useLocalStorage.js
 │   └── useI18n.js
 └── components/
-    ├── Header.jsx
+    ├── Header.jsx               # marca, selector EN/ES y tema
     ├── SearchForm.jsx
     ├── RepoResult.jsx
     ├── SizeBreakdown.jsx
@@ -135,7 +178,19 @@ src/
     ├── RecentSearches.jsx
     ├── SettingsPanel.jsx
     ├── RateLimitBadge.jsx
+    ├── Seo.jsx                  # mantiene el <head> sincronizado
+    ├── SeoContent.jsx           # contenido SEO/FAQ/autor
     └── icons.jsx
+scripts/
+├── prerender.mjs                # inyecta el HTML SSR en dist EN/ES
+├── generate-assets.ps1          # assets PNG/ICO/OG
+└── check-seo.mjs                # validación SEO tras el build
+public/
+├── robots.txt
+├── sitemap.xml
+├── site.webmanifest
+├── browserconfig.xml
+└── *.png / favicon.ico / favicon.svg
 ```
 
 ## Seguridad

@@ -1,0 +1,9 @@
+# Repo Size — GitHub repository size checker
+# https://github-repository-size.vercel.app/
+
+User-agent: *
+Allow: /
+
+# Public assets and the single-page app are all indexable.
+Sitemap: https://github-repository-size.vercel.app/sitemap.xml
+Host: github-repository-size.vercel.app

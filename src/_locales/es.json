@@ -1,7 +1,8 @@
 {
   "meta": {
-    "title": "Repo Size · Tamaño de repositorios de GitHub",
-    "description": "Consulta el tamaño de cualquier repositorio público de GitHub en KB, MB y GB."
+    "title": "Tamaño de repositorios de GitHub · KB, MB y GB | Repo Size",
+    "description": "Consulta el tamaño de cualquier repositorio público de GitHub en KB, MB y GB. Pega el repo o su URL y mira tamaño, estrellas, forks, lenguaje y último push. Gratis.",
+    "keywords": "tamaño de repositorio github, tamaño repo github, cuánto pesa un repositorio, calculadora tamaño github, github mb gb, api github size, tamaño de repositorios"
   },
   "app": {
     "skipToContent": "Saltar al contenido",
@@ -14,7 +15,10 @@
   "header": {
     "brand": "Repo Size",
     "tagline": "GitHub · tamaño de repositorios",
-    "githubProfile": "Ver el perfil de Diego Perea en GitHub",
+    "githubProfile": "Ver el código fuente de Repo Size en GitHub",
+    "language": "Idioma",
+    "english": "Inglés",
+    "spanish": "Español",
     "themeToLight": "Cambiar al tema claro",
     "themeToDark": "Cambiar al tema oscuro"
   },
@@ -94,6 +98,67 @@
     "remove": "Quitar",
     "create": "Crear un token sin scopes en GitHub"
   },
+  "seo": {
+    "aboutHeading": "El tamaño de los repositorios de GitHub, explicado",
+    "aboutParagraph1": "Repo Size es una herramienta online gratuita para consultar cuánto pesa un repositorio público de GitHub. Pega un par propietario/repositorio o una URL completa de GitHub y la app consulta la API REST oficial para leer el campo size del repositorio, y después lo convierte a megabytes y gigabytes.",
+    "aboutParagraph2": "El resultado también incluye datos útiles como estrellas, forks, lenguaje principal, rama por defecto y la fecha del último push, para que puedas evaluar un proyecto antes de clonarlo o descargarlo.",
+    "howHeading": "Cómo consultar el tamaño de un repositorio de GitHub",
+    "howIntro": "Puedes obtener el tamaño en tres pasos rápidos, sin cuenta y sin instalar nada:",
+    "steps": [
+      {
+        "title": "Pega el repositorio",
+        "description": "Usa propietario/repositorio (por ejemplo, facebook/react) o pega la URL completa de GitHub."
+      },
+      {
+        "title": "Consultamos la API de GitHub",
+        "description": "La app lee el campo size que GitHub reporta en kilobytes para repositorios públicos."
+      },
+      {
+        "title": "Lee el tamaño en MB y GB",
+        "description": "El valor en KB se convierte a MB y GB y se muestra con desglose y escala de referencia."
+      }
+    ],
+    "calcHeading": "Cómo se calcula el tamaño de un repositorio de GitHub",
+    "calcParagraph1": "La API de GitHub devuelve un campo size en kilobytes para cada repositorio. Repo Size muestra ese valor tal como lo reporta GitHub y aplica la conversión en base 1024 que se usa para el almacenamiento digital.",
+    "calcParagraph2": "El tamaño es una estimación de los datos que GitHub almacena del repositorio. Puede incluir el historial de commits y objetos Git comprimidos, por lo que puede diferir del tamaño total de los archivos de la rama actual. No incluye releases, paquetes ni archivos almacenados en Git LFS.",
+    "tableCaption": "Unidades de tamaño que usan GitHub y esta herramienta",
+    "tableUnit": "Unidad",
+    "tableEquivalent": "Equivalente",
+    "faqHeading": "Preguntas frecuentes",
+    "relatedHeading": "Recursos útiles",
+    "relatedApi": "API REST de GitHub — Obtener un repositorio",
+    "relatedLfs": "Documentación de GitHub — Acerca de Git LFS",
+    "relatedRepo": "Código fuente de Repo Size en GitHub",
+    "authorHeading": "Sobre el autor",
+    "authorBio": "Repo Size fue creado por Diego Ivan Perea Montealegre, un desarrollador de software que crea herramientas web de código abierto. Puedes explorar más proyectos en su perfil de GitHub.",
+    "authorLink": "Ver a Diego Ivan Perea Montealegre en GitHub"
+  },
+  "faq": [
+    {
+      "question": "¿Cómo puedo consultar el tamaño de un repositorio de GitHub?",
+      "answer": "Pega propietario/repositorio (por ejemplo, vitejs/vite) o la URL completa de GitHub en Repo Size. La app consulta la API pública de GitHub y muestra el tamaño que reporta en KB, convertido a MB y GB."
+    },
+    {
+      "question": "¿Qué significa el tamaño de un repositorio de GitHub?",
+      "answer": "GitHub reporta un campo size en kilobytes que estima el contenido del repositorio almacenado en GitHub. Repo Size muestra ese valor y lo convierte a MB y GB usando 1 MB = 1.024 KB y 1 GB = 1.024 MB."
+    },
+    {
+      "question": "¿Por qué el tamaño del repositorio no coincide con la suma de los archivos?",
+      "answer": "Git almacena objetos comprimidos y todo el historial de commits, y el campo size de GitHub es una estimación. Por eso el tamaño reportado puede diferir del tamaño de los archivos de la rama actual."
+    },
+    {
+      "question": "¿El tamaño incluye releases o archivos de Git LFS?",
+      "answer": "No. El campo size de GitHub no incluye releases, paquetes ni archivos almacenados con Git LFS."
+    },
+    {
+      "question": "¿Puedo consultar un repositorio privado?",
+      "answer": "Repo Size solo funciona con repositorios públicos a través de la API pública de GitHub. Los repositorios privados requieren autenticación y no son compatibles."
+    },
+    {
+      "question": "¿Repo Size es gratis?",
+      "answer": "Sí. Repo Size es gratis, no requiere registro, se ejecuta en tu navegador y solo lee datos públicos de repositorios desde api.github.com."
+    }
+  ],
   "rateLimit": {
     "noData": "API: sin datos de límite",
     "remaining": "API: {remaining}/{limit} restantes",
